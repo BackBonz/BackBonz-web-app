@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, Mail, Clock, Sparkles, Trash2, ArrowRight } from 'lucide-react'
+import { ChevronDown, Mail, Clock, Trash2, ArrowRight } from 'lucide-react'
 import PageShell from '../components/layout/PageShell'
 import { Seo } from '../lib/seo/Seo'
 import { Container } from '../components/ui/Container'
@@ -10,7 +10,6 @@ import { Highlight } from '../components/ui/Highlight'
 import { ContactForm } from '../components/forms/ContactForm'
 import { MarkdownRenderer } from '../lib/markdown/MarkdownRenderer'
 import { useSettings } from '../lib/settings'
-import { formatLaunchMonthYear } from '../lib/format'
 import { listFaqs } from '../lib/firestore/faqsRepo'
 import { DEFAULT_FAQS } from '../lib/settings/defaults'
 
@@ -68,7 +67,7 @@ function FaqItem({ question, answer, index }) {
 // ── Page ──────────────────────────────────────────────────────────────
 
 export default function Support() {
-  const { supportEmail: email, launchDate } = useSettings()
+  const { supportEmail: email } = useSettings()
   const [faqs, setFaqs] = useState(null)
 
   useEffect(() => {
