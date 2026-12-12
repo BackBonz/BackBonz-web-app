@@ -21,13 +21,24 @@ function isRateLimited(ip) {
 // ── Input sanitization ───────────────────────────────────────────────
 function sanitize(val, max = 500) {
   if (typeof val !== 'string') return ''
-  return val.replace(/<[^>]*>/g, '').slice(0, max).trim()
+  // eslint-disable-next-line no-control-regex
+  return val.replace(/<[^>]*>/g, '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, max).trim()
+}
+
+function esc(val) {
+  return String(val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }
 
 // ── reCAPTCHA v3 verification ────────────────────────────────────────
 async function verifyRecaptcha(token) {
-  const secret = import.meta.env.VITE_RECAPTCHA_SECRET_KEY
-  if (!secret) return true // skip verification in dev when key is not set
+  // Server-only secret (import.meta.env does not exist in Vercel functions, and VITE_* would leak to the browser)
+  const secret = process.env.RECAPTCHA_SECRET_KEY
+  if (!secret) return process.env.VERCEL_ENV !== 'production' // skip only outside production
   if (!token) return false
 
   try {
@@ -44,8 +55,9 @@ async function verifyRecaptcha(token) {
 }
 
 // ── Email HTML template ───────────────────────────────────────────────
-function buildEmailHtml({ name, email, message, role }) {
-  const roleRow = role
+function buildEmailHtml(raw) {
+  const name = esc(raw.name), email = esc(raw.email), message = esc(raw.message), role = esc(raw.role)
+  const roleRow = raw.role
     ? `<tr><td style="padding:6px 0;font-size:13px;color:#676668;width:90px;">Role</td><td style="padding:6px 0;">${role}</td></tr>`
     : ''
   return `<!DOCTYPE html>
@@ -125,7 +137,7 @@ export default async function handler(req, res) {
       from: 'BackBonz Website <noreply@backbonz.com>',
       to: [toEmail],
       replyTo: email,
-      subject: `New contact from ${name}${role ? ` (${role})` : ''}`,
+      subject: `New contact from ${name.replace(/[\r\n]+/g, ' ')}${role ? ` (${role.replace(/[\r\n]+/g, ' ')})` : ''}`,
       html: buildEmailHtml({ name, email, message, role }),
     })
     return res.status(200).json({ message: 'Message sent successfully!' })
