@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useLayoutEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Search, X, Download, List, ChevronRight, AlertCircle } from 'lucide-react'
+import { Search, X, Download, List, AlertCircle } from 'lucide-react'
 import { MarkdownRenderer, slugify } from './MarkdownRenderer'
 import { PdfViewer } from './PdfViewer'
 import { DocxViewer } from './DocxViewer'
