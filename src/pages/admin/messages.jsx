@@ -16,7 +16,6 @@ function formatDate(date) {
 
 function MessageCard({ msg, onDelete }) {
   const [expanded, setExpanded] = useState(false)
-  const toast = useToast()
 
   async function handleExpand() {
     setExpanded((v) => !v)
