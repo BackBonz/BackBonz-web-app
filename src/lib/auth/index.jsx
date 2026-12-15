@@ -60,7 +60,6 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(
     () => ({ user, loading, signIn, signInWithGoogle, signOut }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [user, loading]
   )
 
@@ -71,6 +70,7 @@ export function AuthProvider({ children }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook/helper co-located with provider
 export function useAuth() {
   const ctx = useContext(AuthContext)
   if (!ctx) throw new Error('useAuth must be used inside AuthProvider')

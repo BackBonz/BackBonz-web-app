@@ -154,6 +154,7 @@ export default function AdminMessages() {
     }
   }, [toast])
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- sync/fetch on mount is intentional
   useEffect(() => { load() }, [load])
 
   async function confirmDelete() {

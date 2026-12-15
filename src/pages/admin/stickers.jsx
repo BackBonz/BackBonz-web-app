@@ -55,6 +55,7 @@ export default function AdminStickers() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync/fetch on mount is intentional
     refresh().finally(() => setLoading(false))
   }, [])
 

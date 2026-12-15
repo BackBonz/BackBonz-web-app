@@ -28,6 +28,7 @@ export function SettingsProvider({ children }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook/helper co-located with provider
 export function useSettings() {
   return useContext(SettingsContext)
 }

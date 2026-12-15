@@ -18,6 +18,7 @@ export function useCountdown(targetDate = SITE.launchDate) {
   const [timeLeft, setTimeLeft] = useState(compute)
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync/fetch on mount is intentional
     setTimeLeft(compute())
     const id = setInterval(() => setTimeLeft(compute()), 1000)
     return () => clearInterval(id)

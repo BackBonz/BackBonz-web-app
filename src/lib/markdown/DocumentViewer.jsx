@@ -191,6 +191,7 @@ export function DocumentViewer({ doc }) {
   // Fetch markdown source
   useEffect(() => {
     if (doc.type !== 'md') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync/fetch on mount is intentional
       setLoading(false)
       return
     }
@@ -212,6 +213,7 @@ export function DocumentViewer({ doc }) {
   }, [])
 
   const matchCount = search.trim().length >= 2
+    // eslint-disable-next-line react-hooks/refs -- ref read only to count highlights after render
     ? (contentRef.current?.querySelectorAll(`mark.${HIGHLIGHT_CLASS}`).length ?? 0)
     : 0
 
